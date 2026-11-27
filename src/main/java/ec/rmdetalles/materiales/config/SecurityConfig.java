@@ -19,7 +19,7 @@ public class SecurityConfig {
     @Bean FilterRegistrationBean<NegocioAuthorizationFilter> disableContainerRegistration(NegocioAuthorizationFilter f) { FilterRegistrationBean<NegocioAuthorizationFilter> b=new FilterRegistrationBean<>(f); b.setEnabled(false); return b; }
     @Bean SecurityFilterChain securityFilterChain(HttpSecurity http, NegocioAuthorizationFilter filter) throws Exception {
         http.csrf(c->c.disable()).cors(Customizer.withDefaults()).authorizeHttpRequests(a->a
-            .requestMatchers("/actuator/health","/actuator/health/**").permitAll()
+            .requestMatchers("/v3/api-docs", "/v3/api-docs/**", "/v3/api-docs.yaml").permitAll().requestMatchers("/actuator/health","/actuator/health/**").permitAll()
             .requestMatchers(HttpMethod.GET,"/api/v1/**").hasAuthority("INVENTARIO_CONSULTAR")
             .requestMatchers("/api/v1/**").hasAuthority("MATERIALES_GESTIONAR")
             .anyRequest().denyAll()).oauth2ResourceServer(o->o.jwt(Customizer.withDefaults()))
