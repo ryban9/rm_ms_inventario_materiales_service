@@ -6,6 +6,13 @@ import java.math.BigDecimal; import java.util.List; import java.util.Locale; imp
 public class MaterialService {
  private final MaterialRepository materiales; private final InventarioMaterialRepository inventarios; private final MovimientoMaterialRepository movimientos; private final TipoMovimientoMaterialRepository tipos;
  public MaterialService(MaterialRepository m,InventarioMaterialRepository i,MovimientoMaterialRepository mov,TipoMovimientoMaterialRepository t){materiales=m;inventarios=i;movimientos=mov;tipos=t;}
+ @Transactional(readOnly=true)
+ public List<TipoMovimientoMaterialResponse> listarTiposMovimiento() {
+     return tipos.findByNegocioIdAndActivoTrueOrderByNombreAsc(NegocioContext.getRequired())
+             .stream()
+             .map(tipo -> new TipoMovimientoMaterialResponse(tipo.getCodigo(), tipo.getNombre(), tipo.getFactorStock()))
+             .toList();
+ }
  @Transactional(readOnly=true) public List<MaterialResponse> listar(boolean soloActivos){UUID n=NegocioContext.getRequired();var items=soloActivos?materiales.findByNegocioIdAndActivoTrueOrderByNombreAsc(n):materiales.findByNegocioIdOrderByNombreAsc(n);return items.stream().map(m->respuesta(m,n)).toList();}
  public MaterialResponse crear(MaterialRequest r){UUID n=NegocioContext.getRequired();String codigo=normalizar(r.codigo());if(materiales.existsByNegocioIdAndCodigoIgnoreCase(n,codigo))throw new IllegalArgumentException("Ya existe un material con ese código en este negocio.");Material m=materiales.save(new Material(n,codigo,r.nombre().trim(),limpiar(r.descripcion()),r.unidadMedida().trim()));return respuesta(m,n);}
  @Transactional(readOnly=true) public MaterialResponse obtener(UUID id){UUID n=NegocioContext.getRequired();return respuesta(buscar(id,n),n);}

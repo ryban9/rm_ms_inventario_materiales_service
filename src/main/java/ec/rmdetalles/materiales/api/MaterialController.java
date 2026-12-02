@@ -3,6 +3,8 @@ import ec.rmdetalles.materiales.service.MaterialService; import jakarta.validati
 @RestController @RequestMapping("/api/v1/inventario/materiales")
 public class MaterialController {
  private final MaterialService service; public MaterialController(MaterialService service){this.service=service;}
+ @GetMapping("/tipos-movimiento")
+ public List<TipoMovimientoMaterialResponse> tiposMovimiento(){return service.listarTiposMovimiento();}
  @GetMapping public List<MaterialResponse> listar(@RequestParam(defaultValue="false") boolean soloActivos){return service.listar(soloActivos);}
  @PostMapping @ResponseStatus(HttpStatus.CREATED) public MaterialResponse crear(@Valid @RequestBody MaterialRequest r){return service.crear(r);}
  @GetMapping("/{id}") public MaterialResponse obtener(@PathVariable UUID id){return service.obtener(id);}

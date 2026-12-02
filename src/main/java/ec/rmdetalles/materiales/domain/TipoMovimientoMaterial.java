@@ -7,5 +7,8 @@ public class TipoMovimientoMaterial {
     @Column(nullable=false,length=80) private String nombre;
     @Column(name="factor_stock",nullable=false) private short factorStock;
     @Column(nullable=false) private boolean activo;
-    protected TipoMovimientoMaterial(){} public short getFactorStock(){return factorStock;}
+    protected TipoMovimientoMaterial(){}
+    public String getCodigo(){return codigo;}
+    public String getNombre(){return nombre;}
+    public short getFactorStock(){return factorStock;}
 }
